@@ -33,7 +33,7 @@ export const OSU_SCORES_API_VERSION = "20220705";
 /** The most scores osu! sends for one user list or leaderboard call. */
 export const OSU_SCORES_LIMIT = 100;
 
-const USER_SCORE_TYPES: readonly UserScoreType[] = ["best", "recent", "firsts"];
+const USER_SCORE_TYPES: readonly UserScoreType[] = ["best", "recent", "firsts", "pinned"];
 const SCORES_INIT: AuthorizedInit = { headers: { "x-api-version": OSU_SCORES_API_VERSION } };
 const scoreListSchema = z.array(z.unknown());
 const scoresResponseSchema = z.object({ scores: z.array(z.unknown()) });
@@ -142,7 +142,7 @@ export const createScoreLookups = ({ baseUrl, authorized, transport }: ScoreDeps
      * @function getUserScores
      * @param userId {number} osu! user id
      * @param type {UserScoreType} "best" (top plays, by pp), "recent" (last 24 hours) or
-     *        "firsts" (global #1s)
+     *        "firsts" (global #1s) or "pinned" (the scores the user pinned on their profile)
      * @param options {UserScoresOptions} beforeCall, ruleset (default: the user's main one),
      *        limit (1 to 100, osu!'s default when unset), offset, and includeFails (recent only)
      * @returns {Promise<OsuScore[]>} the scores in osu!'s order; an unknown user is an empty list

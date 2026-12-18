@@ -148,8 +148,8 @@ export type MatchOptions = BeatmapOptions & {
  */
 export type MatchLookup = { match: OsuMatch; complete: boolean };
 
-/** getUserScores' list: top plays, the last 24 hours, or global #1s. */
-export type UserScoreType = "best" | "recent" | "firsts";
+/** getUserScores' list: top plays, the last 24 hours, global #1s, or the scores a user pinned. */
+export type UserScoreType = "best" | "recent" | "firsts" | "pinned";
 
 /** Options for getUserScores. */
 export type UserScoresOptions = BeatmapOptions & {

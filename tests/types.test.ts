@@ -104,7 +104,7 @@ describe("client types, from the root", () => {
     expectTypeOf<Root.OsuClient["getBeatmap"]>().toEqualTypeOf<
       (beatmapId: number, options?: Root.BeatmapOptions) => Promise<Root.BeatmapDetail | null>
     >();
-    expectTypeOf<Root.UserScoreType>().toEqualTypeOf<"best" | "recent" | "firsts">();
+    expectTypeOf<Root.UserScoreType>().toEqualTypeOf<"best" | "recent" | "firsts" | "pinned">();
     expectTypeOf<Root.BeatmapDetail>().toExtend<Root.BeatmapMeta>();
     expectTypeOf<Root.OsuScore>().toEqualTypeOf<Shapes.OsuScore>();
     expectTypeOf<Root.OsuMod>().toEqualTypeOf<Shapes.OsuMod>();

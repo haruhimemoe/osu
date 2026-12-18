@@ -276,6 +276,11 @@ describe("getUserScores", () => {
     expect([...lastUrl().searchParams.keys()]).toEqual([]);
   });
 
+  it("lists pinned scores", async () => {
+    await client().getUserScores(2, "pinned", { limit: 100 });
+    expect(lastUrl().pathname).toBe("/api/v2/users/2/scores/pinned");
+  });
+
   it("answers an empty list on 404 and throws on errors", async () => {
     expect(await client().getUserScores(404, "best")).toEqual([]);
     await expect(client().getUserScores(500, "best")).rejects.toBeInstanceOf(OsuApiError);
@@ -284,7 +289,7 @@ describe("getUserScores", () => {
   it("checks its arguments", async () => {
     await expect(client().getUserScores(0, "best")).rejects.toThrow(RangeError);
     // @ts-expect-error an unknown type
-    await expect(client().getUserScores(2, "pinned")).rejects.toThrow(RangeError);
+    await expect(client().getUserScores(2, "pins")).rejects.toThrow(RangeError);
     await expect(client().getUserScores(2, "best", { limit: 101 })).rejects.toThrow(RangeError);
     await expect(client().getUserScores(2, "best", { offset: -1 })).rejects.toThrow(RangeError);
   });
